@@ -1,4 +1,4 @@
-# gitlet Wiki
+# Gitlet Wiki
 
 > This is the source for the gitlet GitHub Wiki. Each top-level section corresponds to a wiki page.
 
