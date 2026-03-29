@@ -68,7 +68,7 @@ The compiled binary is at `target/release/gitnook`. Add it to your `PATH`.
 ### Requirements
 
 - Rust 1.82 or later
-- libgit2 (bundled via the `git2` crate — no separate install needed)
+- libgit2 (bundled via the `git2` crate - no separate install needed)
 
 ---
 
@@ -131,9 +131,9 @@ Example output:
 ```
 
 Status categories:
-- **new file** — staged in the index but not yet committed
-- **modified** — committed previously, but the on-disk content has changed since
-- **clean** — no differences between the index and the working tree
+- **new file** - staged in the index but not yet committed
+- **modified** - committed previously, but the on-disk content has changed since
+- **clean** - no differences between the index and the working tree
 
 ### 5. Inspect a diff
 
@@ -187,7 +187,7 @@ gitnook init personal-notes
 ```
 
 **Errors:**
-- `gitnook '<name>' already exists` — run `gitnook list` to see all gitnooks
+- `gitnook '<name>' already exists` - run `gitnook list` to see all gitnooks
 
 ---
 
@@ -219,7 +219,7 @@ gitnook remove notes.md --to personal
 
 **Notes:**
 - The file is not deleted from disk.
-- The commit history in the gitnook is not affected — past commits that included the file remain intact.
+- The commit history in the gitnook is not affected - past commits that included the file remain intact.
 
 ---
 
@@ -313,7 +313,7 @@ Permanently deletes a gitnook and cleans up all of its state:
 2. Deletes the `.gitnook/<name>/` bare repo directory
 3. Removes the gitnook from `.gitnook/config.toml`; if it was the active gitnook, the active is reassigned to the next remaining one
 
-If it is the **last** gitnook in the repo, destroy also removes the `.gitnook/config.toml`, the `.gitnook/` directory itself, and the `.gitnook/` entry from `.git/info/exclude` — leaving no trace.
+If it is the **last** gitnook in the repo, destroy also removes the `.gitnook/config.toml`, the `.gitnook/` directory itself, and the `.gitnook/` entry from `.git/info/exclude` - leaving no trace.
 
 ```sh
 gitnook destroy scratch
@@ -323,7 +323,7 @@ gitnook destroy secrets
 **This operation is irreversible.** The commit history stored in the bare repo is deleted. The tracked files themselves are not deleted from disk.
 
 **Errors:**
-- `gitnook '<name>' does not exist` — run `gitnook list` to see all gitnooks
+- `gitnook '<name>' does not exist` - run `gitnook list` to see all gitnooks
 
 ---
 
@@ -398,11 +398,11 @@ my-project/
 
 ### Bare repos via libgit2
 
-Each gitnook directory is a valid bare git repository created with `git2::Repository::init_bare()`. gitnook never shells out to `git` — all operations (staging, committing, diffing, log walking) go through the [libgit2](https://libgit2.org) C library via the `git2` Rust crate.
+Each gitnook directory is a valid bare git repository created with `git2::Repository::init_bare()`. gitnook never shells out to `git` - all operations (staging, committing, diffing, log walking) go through the [libgit2](https://libgit2.org) C library via the `git2` Rust crate.
 
 ### Exclusion via `.git/info/exclude`
 
-`.git/info/exclude` is git's local-only ignore file — it is never committed and never pushed. gitnook uses it exclusively (never `.gitignore`) so that exclusions are completely invisible to the team. The file is created if it does not exist. All entries written by gitnook are plain file paths, one per line.
+`.git/info/exclude` is git's local-only ignore file - it is never committed and never pushed. gitnook uses it exclusively (never `.gitignore`) so that exclusions are completely invisible to the team. The file is created if it does not exist. All entries written by gitnook are plain file paths, one per line.
 
 ### config.toml
 
@@ -436,7 +436,7 @@ gitnook still adds the file to the gitnook index and exclude file, but the outer
 
 ### Re-staging a modified file
 
-`gitnook add` on a file that is already in the same gitnook re-stages the current on-disk content. This is intentional — it is how you stage modifications before a commit.
+`gitnook add` on a file that is already in the same gitnook re-stages the current on-disk content. This is intentional - it is how you stage modifications before a commit.
 
 ```sh
 echo "new secret" >> .env.local
@@ -514,8 +514,8 @@ cargo test --lib                   # unit tests only
 
 ### Key invariants to preserve
 
-- Never write to `.gitignore` — all exclusions go to `.git/info/exclude`
+- Never write to `.gitignore` - all exclusions go to `.git/info/exclude`
 - `.gitnook/` must always be in `.git/info/exclude` after `init`
-- Never shell out to `git` — use the `git2` crate for all git operations
+- Never shell out to `git` - use the `git2` crate for all git operations
 - A file can only belong to one gitnook at a time
 - All errors go to stderr; all normal output goes to stdout
