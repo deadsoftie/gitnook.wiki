@@ -10,6 +10,16 @@
 - [Installation](#installation)
 - [Getting Started](#getting-started)
 - [Command Reference](#command-reference)
+  - [init](#gitnook-init-name)
+  - [add](#gitnook-add-files---to-name)
+  - [remove](#gitnook-remove-file---to-name)
+  - [commit](#gitnook-commit--m-message---to-name)
+  - [status](#gitnook-status-name)
+  - [diff](#gitnook-diff-name)
+  - [log](#gitnook-log-name)
+  - [list](#gitnook-list)
+  - [switch](#gitnook-switch-name)
+  - [destroy](#gitnook-destroy-name)
 - [Working With Multiple Gitnooks](#working-with-multiple-gitnooks)
 - [How It Works](#how-it-works)
 - [Edge Cases and Gotchas](#edge-cases-and-gotchas)
@@ -295,6 +305,28 @@ The change is persisted to `.gitnook/config.toml`.
 
 ---
 
+### `gitnook destroy <name>`
+
+Permanently deletes a gitnook and cleans up all of its state:
+
+1. Removes every tracked file's path from `.git/info/exclude` (those files become visible to the outer git again as untracked)
+2. Deletes the `.gitnook/<name>/` bare repo directory
+3. Removes the gitnook from `.gitnook/config.toml`; if it was the active gitnook, the active is reassigned to the next remaining one
+
+If it is the **last** gitnook in the repo, destroy also removes the `.gitnook/config.toml`, the `.gitnook/` directory itself, and the `.gitnook/` entry from `.git/info/exclude` — leaving no trace.
+
+```sh
+gitnook destroy scratch
+gitnook destroy secrets
+```
+
+**This operation is irreversible.** The commit history stored in the bare repo is deleted. The tracked files themselves are not deleted from disk.
+
+**Errors:**
+- `gitnook '<name>' does not exist` — run `gitnook list` to see all gitnooks
+
+---
+
 ## Working With Multiple Gitnooks
 
 A repo can contain any number of named gitnooks. Each has its own independent index, commit history, and tracked file list.
@@ -440,17 +472,7 @@ Error: No gitnooks found. Run 'gitnook init' first.
 |---|---|
 | Local only | Gitnooks are never pushed. No remote, clone, or fetch support in v1. |
 | No branching | Each gitnook has a single linear history on `main`. |
-| No destroy | Removing a gitnook must be done manually (see below). |
 | One file per gitnook | A file can only be tracked by one gitnook at a time. |
-
-### Manually removing a gitnook
-
-Until `gitnook destroy` is implemented:
-
-1. Delete `.gitnook/<name>/`
-2. Remove the `[gitnooks.<name>]` section from `.gitnook/config.toml`
-3. If it was the active gitnook, update the `active` field in `config.toml`
-4. Remove the file paths it managed from `.git/info/exclude`
 
 ---
 
@@ -460,7 +482,6 @@ Until `gitnook destroy` is implemented:
 |---|---|
 | `gitnook push` | Push a gitnook as a git bundle or to a bare remote for backup or selective sharing |
 | `gitnook branch` / `gitnook checkout` | Create and switch branches within a gitnook |
-| `gitnook destroy <name>` | Safely remove a gitnook and clean up all its exclusions in one command |
 | Shell completions | Tab completion for commands and gitnook names (bash, zsh, fish) |
 | `gitnook stash` | Stash uncommitted index state within a gitnook |
 
